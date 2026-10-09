@@ -6,20 +6,20 @@
   are what the instructor reads first.
 -->
 
-# <Project title — something short and descriptive, not "MCS 3950 Project">
+# Detecting Rural Building Loss in PEI Aerial Imagery
 
-**Team:** <Name 1>, <Name 2>, <Name 3>
-**Project option:** <n> — <option title from the handout>
-**Research question:** <one sentence, answerable with the data you have>
+**Team:** Arjun Sapkota, Sohail Shrestha, Siddhartha Gautam
+**Project option:** 8 — Building Identification
+**Research question:** Using a classical and a deep learning method, which can count most reliably across five PEI sites?
 
 ---
 
 ## Status
 
 <!-- Keep this current. Two lines. It is the first thing anyone reads. -->
-<Where the project is right now, and what you are working on next.>
+Project Proposal finished. Make changes as per the feedback of the submitted proposal.
 
-Last updated: <YYYY-MM-DD>
+Last updated: <2026-10-09>
 
 ---
 
