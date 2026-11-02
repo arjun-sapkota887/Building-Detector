@@ -17,9 +17,9 @@
 ## Status
 
 <!-- Keep this current. Two lines. It is the first thing anyone reads. -->
-Project Proposal finished. Make changes as per the feedback of the submitted proposal.
+Made the notebook (01_explore_data). Loaded the images there. 
 
-Last updated: <2026-10-09>
+Last updated: <2026-11-02>
 
 ---
 
