@@ -17,7 +17,7 @@
 ## Status
 
 <!-- Keep this current. Two lines. It is the first thing anyone reads. -->
-Made the notebook (01_explore_data). Loaded the images there. 
+Trimmed the images and looked it as side by side. 
 
 Last updated: <2026-11-02>
 
