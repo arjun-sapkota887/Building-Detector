@@ -94,7 +94,25 @@ The aerial imagery is **not committed to this repository** — it is large and i
 redistribution is restricted. Commit code, configuration, and small result
 artefacts only.
 
-- **Source:** <where your imagery came from>
+- **Source:** Building Identification dataset, provided via Google drive.
+
+- **Access and availability:** The original imagery is not included in this repository because redistribution is restricted. To reproduce the analysis, download the Building Identification dataset ZIP file from the course and extract its contents into the 'data/' directory. 
+
+**Expected directory structure:**
+
+```text
+data/
+├── cardigan_farms/
+│   ├── 1935.png
+│   ├── 1968.png
+│   ├── 2020_context.png
+│   └── info.txt
+├── pownal/
+├── west_summerside/
+├── oleary/
+└── kensington/
+```
+
 - **To obtain it:** <how a teammate or the instructor gets the same files>
 - **Preprocessing already applied:** <resampling, cropping, registration — be
   specific, because "cleaned up" is not reproducible>
