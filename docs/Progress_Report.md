@@ -1,109 +1,131 @@
+
 # MCS 3950 — Project Progress Report
 
-**Due:** Mon Nov 9 EOD · **Length:** 2 pages, figures included · **Worth:** 10% of the project
-
-This report is a checkpoint. It is graded in conjunction with your progress as evidenced by sustained and continual progress in your repository.
-
-Copy this file into your repo's `docs/` folder, replace every `< >` placeholder, and delete the guidance in *italics* and the examples before you submit.
-
----
-
-**Team:** <Name 1>, <Name 2>, <Name 3>
-**Project option:** <e.g. Option 7 — Forest Composition: Deciduous vs. Coniferous>
-**Image set / study site:** <e.g. forest set / Rustico woodlot>
-**Repository:** <GitHub link>
+**Team:** Arjun Sapkota, Sohail Shrestha, Siddhartha Gautam  
+**Project option:** Option 8 — Building Identification  
+**Image set / study site:** Five PEI sites; initial experiments on West Summerside  
+**Repository:** https://github.com/UPEI-CS/upei-mcs3950-f2026-computer-vision-group-project-group-5
 
 ---
 
-## 1. Research question (≈ 3–4 sentences)
+## 1. Research question
 
-*Restate your question in one sentence, the years you are comparing, and what you will measure (an area in hectares, a count, a distance in metres, a match rank, …).*
+Across five Prince Edward Island sites, how many farmhouses and outbuildings present in 1935 had disappeared by 1968? We compare a classical computer vision pipeline with the Segment Anything Model (SAM) to evaluate building detection accuracy and identify where each approach fails. Following proposal feedback, we will distinguish farmhouses and outbuildings where possible, label ambiguous structures as uncertain, and evaluate both approaches against independent manual annotations using precision, recall, F1-score, IoU, and count error. The research question remains unchanged, but our initial experiments focus on a West Summerside crop before extending detection to all five sites.
 
-*Say what has changed since the proposal and why. If the proposal feedback asked for something, say what you did about it.*
 
-> Example: "How has the share of coniferous canopy in the Rustico woodlot changed between 1935 and 2020? We measure coniferous and deciduous area in hectares inside the forest mask for each year. We have dropped 1958, because the forestry ink outlines drawn on those prints confuse our texture features. Following the proposal feedback, we have chosen framing (b): train on 2020 colour, then measure how much accuracy drops when colour is removed."
+## 2. What we have built so far
 
-## 2. What we have built so far (≈ ½ page)
-
-*Walk through your pipeline step by step, in order, as it exists **today**. For each step, give one line: what it does, which method or OpenCV/library call you use, and whether it works yet.*
+Our current implementation focuses on the classical computer vision
+approach. We explored all five study sites and developed an experimental
+building-detection pipeline using a 200 × 200 pixel crop from West
+Summerside.
 
 | Step | What it does | Method / tool | Status |
 |---|---|---|---|
-| 1 | <e.g. forest / non-forest mask> | <e.g. local mean + local std in a 21-px window, Otsu, open/close> | ✅ works on all years |
-| 2 | <e.g. hand-label conifer / deciduous patches on 2020> | <e.g. 40 patches of 64 × 64 px, labelled from the colour image> | ✅ done |
-| 3 | <e.g. classical conifer / deciduous split> | <e.g. Gaussian blur, then Canny edge density in a 21-px window; Otsu threshold inside the forest mask> | ⚠️ 81% on 2020 colour, 64% on 2020 greyscale |
-| 4 | <e.g. deep-learning classifier> | <e.g. pretrained ResNet, fine-tuned on the 2020 patches (transfer learning, L14); boost our 40 labelled patches with augmentation: add a greyscale copy of each colour patch, so the model learns from texture and tone, not colour alone> | ❌ not started |
-| 5 | <e.g. apply to 1935, 1968, 2000 and compare areas> | <e.g. per-year area table in hectares> | ❌ not started |
+| 1 | Load and inspect historical imagery | OpenCV, NumPy, Matplotlib | Completed for five sites |
+| 2 | Extract corresponding 1935/1968 crops | NumPy array slicing | Completed |
+| 3 | Reduce noise and improve contrast | Gaussian/bilateral filters, CLAHE | Tested |
+| 4 | Detect and connect candidate boundaries | LoG, zero-crossings, morphology | Tested; fragmented edges |
+| 5 | Segment and filter candidate regions | Otsu, adaptive thresholding, contour geometry | Tested; unreliable detections |
+| 6 | Segment buildings with deep learning | SAM | Not started |
+| 7 | Evaluate detections and historical loss | Manual labels, F1, IoU, count error, spatial matching | Not started |
 
-*Name your classical method(s) and your deep-learning method(s), and say where each one sits in the pipeline. If you have not started the deep-learning part yet, say so and say when you will.*
+The implemented experiments are documented in
+`notebooks/02_classical_mthd.ipynb`. The deep-learning comparison and
+quantitative evaluation are the next development stages.
 
-## 3. Results to date (≈ ½ page, including the figure)
 
-*At least one figure showing an intermediate result from **your own site**, e.g. a mask laid over the photo, a before/after change map, matched features, a training curve. Give it a numbered caption that says what the reader is looking at and what to notice.*
 
-> **Figure 1.** Example: "Conifer (red) / deciduous (blue) labels from our edge-density threshold over the 2020 image, shown in colour (left) and greyscale (right). Notice that the dense spruce stand in the north is labelled correctly in both, but the mixed stand in the south-east flips to 'deciduous' in greyscale." Produced by `notebooks/03_edge_density.ipynb`.
+## 3. Results to date
 
-*Give the real numbers your code produced so far, even if they are rough. Say how you checked them: by eye against the photo, on a hand-labelled patch, against a known value. If you have no evaluation yet, say what you will compare against.*
+Initial experiments on the West Summerside crop show that
+preprocessing choices strongly influence the detected boundaries.
+With LoG smoothing at sigma = 1.5 and a zero-crossing threshold
+of 5, edge pixels represented 5.12% of the 1935 crop and
+12.94% of the 1968 crop. The sharper 1968 imagery produced
+more detected edges under identical parameters.
 
-> Example: "On 12 held-out 2020 patches, the edge-density threshold is 81% accurate with colour and 64% when we convert the same patches to greyscale. So far, 2020 has 112 ha of forest, of which 38% is labelled coniferous. We checked the forest mask by eye against the photo for all five years."
+We also tested adaptive thresholding followed by geometric
+filtering on the 1968 crop. Of 91 segmented contours, only two
+passed the area, aspect-ratio, and rectangularity constraints.
+Visual inspection showed that neither correctly isolated the
+main building rooftop.
 
-## 4. Problems and dead ends (≈ ⅓ page)
+![Geometric filtering on the 1968 West Summerside crop](../results/west_summerside_geometric_filtering.png)
 
-*Describe 2–3 real obstacles. For each one: what happened, what you think causes it, and what you tried or will try.*
+**Figure 1.** Original 1968 West Summerside crop (left),
+adaptive threshold mask (centre), and filtered candidates
+(green boxes, right). Two of 91 contours passed the geometric
+filters, but the main rooftop was missed. Produced by
+`notebooks/02_classical_mthd.ipynb`, Experiment 10.
 
-*Something you tried that failed counts as progress. Say what you learned from it.*
+These results are preliminary and based on visual inspection,
+not annotated ground truth. Building-level precision, recall,
+F1-score, IoU, and count error have not yet been measured.
 
-> Example obstacles:
-> - "Our forest mask counts dark green fields in 2020 as forest, because they have a similar tone. Using tone alone (no local standard deviation) made it worse, so texture is doing real work. Next we will try a larger window and a morphological opening to remove small false patches."
-> - "The 1958 prints have hand-drawn stand outlines and letter codes in ink. Canny finds edges on the ink lines, so 1958 stands look like conifer. We dropped 1958 for now. We may come back and use the ink outlines as rough labels."
-> - "We first tried an HSV hue threshold for conifer on 2020. It worked (about 85%), but it cannot be used on any other year, so it was a dead end for the historical comparison. We kept it as an upper bound."
 
-## 5. Plan to the posters (≈ ⅓ page)
 
-*From now to the poster sessions (Dec 7 and 9). What, who, by when. Include how you will evaluate your final result.*
+## 4. Problems and dead ends
 
-| Task | Who | Done by |
+**1. Fragmented LoG edges:** LoG detected boundaries around
+buildings, roads, and vegetation rather than buildings alone.
+At lower smoothing scales, the edge maps became noisy;
+at higher scales, useful building details disappeared.
+Morphological closing connected some edges but also merged
+unrelated regions.
+
+**2. Unreliable building segmentation:** Global and adaptive
+thresholding often combined rooftops with surrounding
+features. Filtering contours by area, aspect ratio, and
+rectangularity removed many false candidates but also
+missed the main rooftop. We will investigate alternative
+segmentation strategies and evaluate them against manual
+building annotations.
+
+**3. Differences between historical images:** The 1935
+imagery is softer than 1968, making smaller structures
+and rooftop boundaries harder to identify. CLAHE improved
+local contrast but did not restore missing spatial detail.
+We will account for these differences when comparing
+methods and matching buildings across years.
+
+
+
+## 5. Plan to the posters
+
+| Task | Responsible | Deadline |
 |---|---|---|
-| <e.g. label 40 more 2020 patches, half in mixed stands> | <Name> | <Nov 13> |
-| <e.g. fine-tune a pretrained ResNet on greyscale patches (as in AL8); compare with the edge-density threshold> | <Name> | <Nov 23> |
-| <e.g. apply the better model to 1935, 1968, 2000; area table per year> | <Name> | <Nov 27> |
-| <e.g. check 10 patches per historical year by eye; write up accuracy and the colour → greyscale drop> | <Name> | <Dec 1> |
-| Poster draft for the AL11 dry run | All | Dec 4 |
+| Create independent farmhouse/outbuilding annotations across selected tiles | All members | Nov 15 |
+| Improve classical detection and test on additional sites | Arjun | Nov 20 |
+| Implement SAM mask generation and geometric filtering | Sohail / Siddhartha (proposed) | Nov 23 |
+| Compare methods using precision, recall, F1, IoU, and count error | All members | Nov 29 |
+| Match 1935 and 1968 building detections and verify apparent losses | All members | Dec 2 |
+| Prepare poster, figures, and presentation | All members | Dec 4 |
 
-*If you are cutting something from the proposal, say what and why. Choosing to do less, well, is a good decision.*
+We will use independently annotated buildings as ground truth
+and apply consistent evaluation criteria to both methods.
+If time is limited, we will prioritize three representative
+sites rather than report unverified results from all five.
 
-> Example: "We are no longer trying to link changes to spruce budworm outbreaks. We don't have dates precise enough to test it, so the poster will just report the conifer share per year."
 
-## 6. Who did what (≈ 3 lines)
+## 6. Who did what
 
-*One line per team member. This should match the commit history in your repo.*
+- **Arjun Sapkota:** Developed and evaluated classical CV experiments, including LoG, morphology, thresholding, geometric filtering, and CLAHE; documented findings and generated Figure 1.
+- **Sohail Shrestha:** [Describe actual contributions, such as dataset preparation, preprocessing, or notebook development.] //waiting to be filled
+- **Siddhartha Gautam:** [Describe actual contributions, such as image exploration, research, or implementation.] //waiting to be filled
 
-> Example:
-> - **Sam:** forest mask notebook; the 1958 ink investigation
-> - **Priya:** labelling notebook and the 2020 labelled patches
-> - **Jordan:** edge-density notebook and the colour vs. greyscale comparison
 
-## 7. Repository status (≈ 3 lines)
 
-*Is the repo in a runnable state? Say plainly what runs and what does not. Name the notebook or script that makes Figure 1. Confirm the README says how to run it and that no imagery is committed.*
+## 7. Repository status
 
-> Example: "`notebooks/01_forest_mask.ipynb` and `notebooks/03_edge_density.ipynb` run top to bottom in Colab. The second one makes Figure 1. `src/finetune.py` is a stub. The README lists the Drive folder the notebooks expect, and the images are in `.gitignore`."
+The repository contains `notebooks/01_explore_data.ipynb`
+for dataset exploration and `notebooks/02_classical_mthd.ipynb`
+for preliminary classical CV experiments. Both use Google Colab
+and require the course imagery in Google Drive.
+Experiment 10 of the classical notebook generates Figure 1.
 
----
-
-## Before you submit — checklist
-
-- [ ] 2 pages, with at least one figure from your own site
-- [ ] Real numbers from your pipeline, not generic or estimated ones
-- [ ] At least one honest obstacle or dead end described
-- [ ] A plan with names and dates
-- [ ] Repo link at the top; the repo runs, or says what doesn't
-- [ ] The README is up to date including the AI Disclosure 
-- [ ] Every team member has commits under their own Git identity
-- [ ] All italic guidance, examples and `< >` placeholders deleted
-
-## How it is marked
-
-The progress report is marked on **evidence of meaningful progress** and an **honest assessment of challenges**. The repo you link is also checked at this milestone: steady commits from every member, clear commit messages, and code that runs (or clearly says what does not).
-
-**Tip:** the final report needs an *Appendix A — Use of Generative AI*, including at least one time the AI output was wrong. Start keeping short notes now, while you still remember them.
+The classical experiments run, but reliable building detection,
+SAM implementation, independent evaluation, and historical
+building matching are unfinished. The README documents the
+required setup, dataset paths, current limitations, and AI use.
+The original aerial imagery is excluded from the repository.
