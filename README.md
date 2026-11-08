@@ -1,25 +1,28 @@
-y <!--
-  MCS 3950 project repository — template
-  ======================================
-  Replace everything in <angle brackets>. Delete these HTML comments as you go.
-  Fill the top three sections in on day one; they take five minutes and they
-  are what the instructor reads first.
--->
 
 # Detecting Rural Building Loss in PEI Aerial Imagery
 
-**Team:** Arjun Sapkota, Sohail Shrestha, Siddhartha Gautam
+**Team:** Arjun Sapkota, Sohail Shrestha, Siddhartha Gautam  
 **Project option:** 8 — Building Identification
-**Research question:** Using a classical and a deep learning method, which can count most reliably across five PEI sites?
+
+**Research question:** Across five PEI sites, how many farmhouses and outbuildings present in 1935 had disappeared by 1968? We will compare a classical computer vision pipeline with the Segment Anything Model (SAM) to determine which approach more reliably detects buildings and where each method fails.
 
 ---
 
 ## Status
 
-<!-- Keep this current. Two lines. It is the first thing anyone reads. -->
-Trimmed the images and looked it as side by side. 
+**In progress — Classical computer vision experiments**
 
-Last updated: <2026-11-02>
+- Loaded and explored the 1935 and 1968 aerial images from five PEI study sites.
+- Selected a West Summerside farmstead for initial experiments.
+- Tested contrast enhancement, Gaussian and bilateral filtering, and CLAHE.
+- Implemented LoG edge detection, morphological closing, and contour analysis.
+- Compared Otsu and adaptive thresholding with geometric filtering.
+- Generated a preliminary building-candidate detection figure.
+- Initial results show that buildings are difficult to isolate reliably from roads, vegetation, and shadows.
+
+**Current limitations:** The classical pipeline is experimental and does not yet provide reliable building counts. Ground-truth evaluation, SAM segmentation, and historical building matching remain to be implemented.
+
+Last updated: 2026-11-08
 
 ---
 
@@ -28,50 +31,135 @@ Last updated: <2026-11-02>
 > This section is graded. A reader who has never seen your project should be
 > able to reproduce your figures from it.
 
+
 ### What you need
 
+The project currently uses Python, OpenCV, NumPy, Matplotlib,
+and Google Colab.
+
+**Recommended environment:** Google Colab (Python 3).
+
+1. Open the notebook from the repository in Google Colab.
+2. Connect your Google Drive containing the Building Identification dataset.
+3. Run the notebook cells from top to bottom.
+
+Google Colab already includes the main libraries used in our current
+experiments. A standard CPU runtime is sufficient for the classical
+computer vision notebooks. GPU requirements for SAM will be documented
+when that method is implemented.
+
+For local Python environments, install dependencies using:
+
 ```bash
-# <python version, and how to install dependencies>
 pip install -r requirements.txt
 ```
 
-<Anything else: a GPU, a Colab runtime type, an API key — say so here.>
+The current notebooks are configured for Google Colab. Running them
+locally requires changing the dataset path and removing or adapting
+the Google Drive mounting code.
+
+
 
 ### What data it expects
 
-<Which years, which tiles, and where the code expects to find them. Give the
-exact folder layout, because "put the images in the data folder" is not
-reproducible.>
+The analysis uses historical grayscale aerial images from five PEI
+sites: `cardigan_farms`, `pownal`, `west_summerside`, `oleary`,
+and `kensington`.
 
-```
-data/
-  1935/   <what goes here>
-  1968/   <what goes here>
+Each site contains 1935 and 1968 images (5000 × 5000 pixels,
+0.5 m stored pixel spacing). The 1935 imagery has softer effective
+detail than the 1968 imagery.
+
+**Expected Google Drive structure:**
+
+```text
+MyDrive/
+└── building_identification/
+    ├── SETS.txt
+    ├── cardigan_farms/
+    │   ├── 1935.png
+    │   ├── 1968.png
+    │   ├── 2020_context.png
+    │   └── info.txt
+    ├── pownal/
+    ├── west_summerside/
+    ├── oleary/
+    └── kensington/
 ```
 
-**The imagery is not in this repository** — see [Data](#data) below.
+The notebooks use:
+
+```python
+DATA = Path("/content/drive/MyDrive/building_identification")
+```
+
+If the dataset is stored elsewhere, update this path before running.
+
+The 2020 images are for orientation only and are not used in the
+historical detection experiments.
+
+The imagery is not committed to GitHub because redistribution is restricted.
+See the [Data](#data) section for details.
+
 
 ### The pipeline, end to end
 
-<The actual sequence of commands or notebooks, in order. If a step takes 40
-minutes, say so. If a step must be run twice, say so.>
+The current implementation uses Jupyter notebooks in Google Colab.
 
-```bash
-python src/01_preprocess.py      # <what it does>
-python src/02_segment.py         # <what it does>
-```
+**1. Explore the dataset**
+
+Notebook: `notebooks/01_explore_data.ipynb`
+
+- Mount Google Drive and locate the dataset.
+- Load the 1935 and 1968 aerial images.
+- Check image dimensions and compare the five study sites.
+
+**2. Experiment with classical building detection**
+
+Notebook: `notebooks/02_classical_mthd.ipynb`
+
+- Select an aligned 200 × 200 pixel crop from West Summerside.
+- Compare normalization, Gaussian smoothing, and bilateral filtering.
+- Apply Laplacian of Gaussian (LoG) edge detection.
+- Experiment with edge thresholds and smoothing scales.
+- Test morphological closing and analyze contours.
+- Compare global Otsu and adaptive thresholding.
+- Filter candidate regions using area, aspect ratio, and rectangularity.
+- Examine rooftop details and test CLAHE contrast enhancement.
+
+**3. Save the preliminary result**
+
+Run Experiment 10 in `02_classical_mthd.ipynb`.
+
+The experiment saves:
+
+`results/west_summerside_geometric_filtering.png`
+
+Note: When run in Colab, this figure is saved relative to
+the notebook's current working directory. It must be copied
+into the repository's `results/` folder separately.
+
+**Current limitations**
+
+The classical pipeline is experimental. It does not yet produce
+validated building counts. SAM-based detection, manual ground-truth
+evaluation, and 1935–1968 building matching are planned.
 
 ### Which script produces which figure
 
-<!-- Fill this in as you write the report, not the night before. -->
-
-| Figure / table in the report | Produced by | Notes |
+| Figure / table | Produced by | Description |
 |---|---|---|
-| Figure 1 — <caption> | `notebooks/<name>.ipynb` §<n> | |
-| Figure 2 — <caption> | `src/<name>.py` | |
-| Table 1 — <caption> | `src/<name>.py` | |
+| Figure 1 — Geometric filtering | `notebooks/02_classical_mthd.ipynb`, Experiment 10 | Adaptive thresholding and geometric filtering on the 1968 West Summerside crop |
 
----
+**Figure 1: Preliminary geometric filtering result**
+
+![Preliminary geometric filtering result](results/west_summerside_geometric_filtering.png)
+
+Adaptive thresholding generated 91 contours in the 1968 crop.
+Two passed the geometric filters, but neither correctly isolated
+the main rooftop. This demonstrates the limitations of
+brightness-based building segmentation.
+
 
 ## Repository layout
 
@@ -88,44 +176,74 @@ an aspirational ten-line one.>
 
 ---
 
+
 ## Data
 
-The aerial imagery is **not committed to this repository** — it is large and its
-redistribution is restricted. Commit code, configuration, and small result
-artefacts only.
+The project uses the **Building Identification dataset** provided
+through the course's Google Drive.
 
-- **Source:** Building Identification dataset, provided via Google drive.
+The dataset contains historical aerial imagery from five PEI sites:
 
-- **Access and availability:** The original imagery is not included in this repository because redistribution is restricted. To reproduce the analysis, download the Building Identification dataset ZIP file from the course and extract its contents into the 'data/' directory. 
+- `cardigan_farms`
+- `pownal`
+- `west_summerside`
+- `oleary`
+- `kensington`
 
-**Expected directory structure:**
+Each site contains:
 
-```text
-data/
-├── cardigan_farms/
-│   ├── 1935.png
-│   ├── 1968.png
-│   ├── 2020_context.png
-│   └── info.txt
-├── pownal/
-├── west_summerside/
-├── oleary/
-└── kensington/
-```
+| File | Purpose |
+|---|---|
+| `1935.png` | Historical aerial image from 1935 |
+| `1968.png` | Historical aerial image from 1968 |
+| `2020_context.png` | Modern reference image for orientation only |
+| `info.txt` | Site information |
 
-- **To obtain it:** <how a teammate or the instructor gets the same files>
-- **Preprocessing already applied:** <resampling, cropping, registration — be
-  specific, because "cleaned up" is not reproducible>
+### Access and availability
 
----
+The aerial imagery is not committed to this repository because
+redistribution is restricted.
+
+To reproduce the experiments, obtain the Building Identification
+dataset from the course materials and place it in the Google Drive
+folder described in [What data it expects](#what-data-it-expects).
+
+### Image characteristics
+
+- Historical images are 5000 × 5000 pixels.
+- Stored pixel spacing is approximately 0.5 metres.
+- The 1935 images have softer effective spatial resolution than 1968.
+- Although the historical images are approximately aligned, small
+  spatial offsets remain between years.
+- Shadows, vegetation, roads, and image artifacts can interfere
+  with building detection.
+
+### Preprocessing performed in our experiments
+
+For the initial West Summerside experiments, we:
+
+1. Extracted corresponding 200 × 200 pixel regions from the
+   1935 and 1968 images.
+2. Compared intensity normalization and smoothing methods.
+3. Tested LoG edge detection, thresholding, and morphology.
+4. Applied geometric filtering to candidate regions.
+5. Investigated CLAHE contrast enhancement on smaller rooftop crops.
+
+The original imagery is not modified or overwritten.
+Preprocessing is performed on images loaded into the notebook.
+
 
 ## Milestones
 
 | Milestone | Due | Done |
 |---|---|---|
-| Team formation & project ranking | Fri Sept 25 | [ ] |
-| Project proposal (1 page) | Mon Oct 5 | [ ] |
-| Progress report (2–3 pages + repo link) | Mon Nov 9 | [ ] |
+| Team formation & project ranking | Fri Sept 25 | [x] |
+| Project proposal (1 page) | Mon Oct 5 | [x] |
+| Initial data exploration | Nov 2026 | [x] |
+| Preliminary classical CV experiments | Nov 2026 | [x] |
+| Progress report (2–3 pages + repo link) | Mon Nov 9 | [x] |
+| Manual ground-truth annotation and evaluation | In progress | [ ] |
+| SAM-based building detection | Planned | [ ] |
 | Poster session — Day 1 | Mon Dec 7 | [ ] |
 | Poster session — Day 2 | Wed Dec 9 | [ ] |
 | Final report (6–8 pp, IEEE format) | Wed Dec 16 | [ ] |
@@ -173,6 +291,8 @@ is not.
 Keep notes here as you go — Appendix A of the final report asks for this, and
 reconstructing it in December from memory is miserable.
 
+
 | Tool | Used for | Where it shows up |
 |---|---|---|
-| <e.g. Claude> | <e.g. drafting the tile-registration loop> | `src/02_register.py` |
+| ChatGPT | Explaining classical computer vision concepts, assisting with experimental Python code, troubleshooting, and interpreting results | `notebooks/02_classical_mthd.ipynb` |
+| ChatGPT | Assisting with notebook documentation, README wording, and progress report preparation | `notebooks/02_classical_mthd.ipynb`, `README.md`, `docs/progress_report.md` |
