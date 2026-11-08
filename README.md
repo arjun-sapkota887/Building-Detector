@@ -28,9 +28,6 @@ Last updated: 2026-11-08
 
 ## How to run this
 
-> This section is graded. A reader who has never seen your project should be
-> able to reproduce your figures from it.
-
 
 ### What you need
 
