@@ -111,7 +111,7 @@ sites rather than report unverified results from all five.
 ## 6. Who did what
 
 - **Arjun Sapkota:** Developed and evaluated classical CV experiments, including LoG, morphology, thresholding, geometric filtering, and CLAHE; documented findings and generated Figure 1.
-- **Sohail Shrestha:** [Describe actual contributions, such as dataset preparation, preprocessing, or notebook development.] //waiting to be filled
+- **Sohail Shrestha:** Created explore_data notebook and classical_mthd noteboook. Loaded the images from the drive. And set up the environment for classical method exploration.
 - **Siddhartha Gautam:** Loaded and uploaded the images of the two different years and five different sites. Tried cropping the image to certain pixels for pre-processing.
 
 
