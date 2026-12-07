@@ -4,7 +4,7 @@
 **Team:** Arjun Sapkota, Sohail Shrestha, Siddhartha Gautam  
 **Project option:** 8 — Building Identification
 
-**Research question:** Across five PEI sites, how many farmhouses and outbuildings present in 1935 had disappeared by 1968? We will compare a classical computer vision pipeline with the Segment Anything Model (SAM) to determine which approach more reliably detects buildings and where each method fails.
+**Research question:** Across five PEI sites, how many farmhouses and outbuildings present in 1935 had disappeared by 1968? We will compare a classical computer vision pipeline with the YOLO to determine which approach more reliably detects buildings and where each method fails.
 
 ---
 
@@ -20,9 +20,9 @@
 - Generated a preliminary building-candidate detection figure.
 - Initial results show that buildings are difficult to isolate reliably from roads, vegetation, and shadows.
 
-**Current limitations:** The classical pipeline is experimental and does not yet provide reliable building counts. Ground-truth evaluation, SAM segmentation, and historical building matching remain to be implemented.
+**Current limitations:** The classical pipeline is experimental and does not yet provide reliable building counts. Ground-truth evaluation, YOLO is used instead of SAM.
 
-Last updated: 2026-11-08
+Last updated: 2026-12-07
 
 ---
 
@@ -32,7 +32,7 @@ Last updated: 2026-11-08
 ### What you need
 
 The project currently uses Python, OpenCV, NumPy, Matplotlib,
-and Google Colab.
+and Google Colab. Need access to Good Drive to load the dataset.
 
 **Recommended environment:** Google Colab (Python 3).
 
