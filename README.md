@@ -239,8 +239,8 @@ Preprocessing is performed on images loaded into the notebook.
 | Initial data exploration | Nov 2026 | [x] |
 | Preliminary classical CV experiments | Nov 2026 | [x] |
 | Progress report (2–3 pages + repo link) | Mon Nov 9 | [x] |
-| Manual ground-truth annotation and evaluation | In progress | [ ] |
-| SAM-based building detection | Planned | [ ] |
+| Manual ground-truth annotation and evaluation | In progress | [x] |
+| YOLO-based building detection | Planned | [x] |
 | Poster session — Day 1 | Mon Dec 7 | [ ] |
 | Poster session — Day 2 | Wed Dec 9 | [ ] |
 | Final report (6–8 pp, IEEE format) | Wed Dec 16 | [ ] |
