@@ -293,3 +293,4 @@ reconstructing it in December from memory is miserable.
 |---|---|---|
 | ChatGPT | Explaining classical computer vision concepts, assisting with experimental Python code, troubleshooting, and interpreting results | `notebooks/02_classical_mthd.ipynb` |
 | ChatGPT | Assisting with notebook documentation, README wording, and progress report preparation | `notebooks/02_classical_mthd.ipynb`, `README.md`, `docs/progress_report.md` |
+| Claude | Creating artifacts which helped to label the tiles | `notebooks/03_yolo.ipynb` |
