@@ -241,7 +241,7 @@ Overall, the project demonstrates the advantages of deep-learning detection whil
 
 **Arjun Sapkota —  approved**  
 **Sohail Shrestha — pending approval**  
-**Siddhartha Gautam — pending approval**
+**Siddhartha Gautam — approved**
 
 ---
 
