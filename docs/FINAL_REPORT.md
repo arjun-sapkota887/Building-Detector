@@ -240,7 +240,7 @@ Overall, the project demonstrates the advantages of deep-learning detection whil
 *All three members have read the whole report and agree that it describes our own work accurately.*
 
 **Arjun Sapkota —  approved**  
-**Sohail Shrestha — pending approval**  
+**Sohail Shrestha — approved**  
 **Siddhartha Gautam — approved**
 
 ---
