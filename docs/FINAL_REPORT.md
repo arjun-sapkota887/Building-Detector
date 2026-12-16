@@ -6,7 +6,7 @@
 **Project Option:** 8 — Building Identification  
 **Study Sites:** Cardigan Farms, Pownal, Kensington, O'Leary, and West Summerside, Prince Edward Island  
 **Repository:** https://github.com/UPEI-CS/upei-mcs3950-f2026-computer-vision-group-project-group-5  
-**Commit this report describes:** `COMMIT_HASH_TO_ADD`
+**Commit this report describes:** `19d0ba92c966d82e6a877bc53970d2321494b941`
 
 ---
 
