@@ -2,7 +2,7 @@
 # Detecting Rural Building Loss in PEI Aerial Imagery
 
 **Team:** Arjun Sapkota, Sohail Shrestha, Siddhartha Gautam  
-**Project option:** 8 — Building Identification
+**Project option:** Building Identification
 
 **Research question:** Across five Prince Edward Island study sites, how reliably can classical computer vision and YOLO11n identify buildings in historical aerial photographs from 1935 and 1968? Can spatial matching of manually annotated buildings reveal potential historical building disappearances?
 
