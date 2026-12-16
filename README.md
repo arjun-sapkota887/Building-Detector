@@ -365,7 +365,7 @@ Preprocessing is performed on images loaded into the notebook.
 | Independent Classical CV vs YOLO evaluation | Completed |
 | Historical annotation matching and visual review | Completed |
 | Research poster and presentation | Completed |
-| Final written report | In progress | Completed |
+| Final written report | Completed |
 | Final repository review and submission | Completed |
 
 The project evolved from an initial proposal involving Classical CV and the Segment Anything Model (SAM) to a completed comparison between Classical CV and YOLO11n. The original proposal and progress report are preserved to document this development.
